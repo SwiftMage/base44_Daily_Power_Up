@@ -9,6 +9,7 @@ import ScreenshotCarousel from "../components/landing/ScreenshotCarousel";
 import WhatItDoesSection from "../components/landing/WhatItDoesSection";
 import Footer from "../components/landing/Footer";
 import SEO from "../components/SEO";
+import ParentGuide, { APP_STORE_URL, HOME_TITLE, HOME_DESCRIPTION } from "../components/landing/ParentGuide";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -31,31 +32,23 @@ const appSchema = {
   "@type": "SoftwareApplication",
   "name": "Daily Power Up",
   "applicationCategory": "HealthApplication",
-  "operatingSystem": "iOS",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "Daily positive affirmations app for kids. Help your child build confidence, reduce anxiety, and develop a positive mindset.",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "ratingCount": "100"
-  }
+  "operatingSystem": "iOS, iPadOS",
+  "url": APP_STORE_URL,
+  "description": HOME_DESCRIPTION
 };
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="Daily Power Up - Positive Affirmations App for Kids"
-        description="Help your child build confidence and a positive mindset with Daily Power Up. Daily affirmations designed to boost self-esteem and reduce anxiety in children."
+        title={HOME_TITLE}
+        description={HOME_DESCRIPTION}
         url="/"
         structuredData={[organizationSchema, appSchema]}
       />
       <Hero />
       <HowItWorksSection />
+      <ParentGuide />
       <ScreenshotCarousel />
       <div id="story">
         <StorySection />
