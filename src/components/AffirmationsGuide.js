@@ -11,9 +11,9 @@ export const groups = [
     "After a mistake",
     [
       "I can try a different way.",
-      "One mistake does not tell my whole story.",
-      "I can make it right.",
-      "I am still learning."
+      "Everyone makes mistakes. It's no big deal.",
+      "I can take my time and fix my mistake.",
+      "Mistakes help me learn and grow."
     ]
   ],
   [
