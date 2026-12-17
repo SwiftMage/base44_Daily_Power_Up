@@ -5,6 +5,7 @@ import Admin from "./Admin";
 import FAQ from "./FAQ";
 import Blog from "./Blog";
 import BlogPost from "./BlogPost";
+import AffirmationsGuidePage from "./AffirmationsGuidePage";
 import Privacy from "./Privacy";
 import GoogleAdsTag from "../components/GoogleAdsTag";
 
@@ -66,6 +67,7 @@ function PagesContent() {
 
                 <Route path="/Blog" element={<Blog />} />
 
+                <Route path="/blog/positive-affirmations-for-kids" element={<AffirmationsGuidePage />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
 
                 <Route path="/Privacy" element={<Privacy />} />

@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import AffirmationsGuide, { AFFIRMATIONS_SLUG } from "../src/components/AffirmationsGuide.js";
 import { BEDTIME_SLUG, bedtimePost, BedtimeArticleBody } from "../src/components/BedtimeArticle.js";
 import ParentGuide, { HOME_TITLE, HOME_DESCRIPTION } from "../src/components/landing/ParentGuide.js";
 
@@ -50,3 +51,9 @@ const bedtimeFallback = renderToStaticMarkup(
 replaceOnce(/<div id="root"><\/div>/i, '<div id="root">' + bedtimeFallback + '</div>');
 writeFileSync(bedtimeURL, page);
 console.log("Generated readable initial HTML for the existing bedtime guide.");
+
+const guideURL = new URL("../dist/blog/" + AFFIRMATIONS_SLUG + ".html", import.meta.url);
+page = readFileSync(guideURL, "utf8");
+replaceOnce(/<div id="root"><\/div>/i, '<div id="root">' + renderToStaticMarkup(h(AffirmationsGuide)) + '</div>');
+writeFileSync(guideURL, page);
+console.log("Generated readable initial HTML for the affirmation quick reference.");

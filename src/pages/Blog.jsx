@@ -3,8 +3,18 @@ import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { BookOpen, ArrowRight, Clock } from "lucide-react";
 import SEO from "../components/SEO";
+import { AFFIRMATIONS_SLUG, AFFIRMATIONS_TITLE, AFFIRMATIONS_DESCRIPTION } from "../components/AffirmationsGuide";
 
 const blogPosts = [
+  {
+    slug: AFFIRMATIONS_SLUG,
+    title: AFFIRMATIONS_TITLE,
+    excerpt: AFFIRMATIONS_DESCRIPTION,
+    readTime: "3 min read",
+    tags: ["Affirmations", "Free printable"],
+    image: "https://www.dailyaffirmationspowerup.com/images/daily-power-up-social-preview.png",
+    date: "2026"
+  },
   {
     slug: "rewire-your-brain-neuroplasticity-guide",
     title: "How to Rewire Your Brain: A Parent's Guide to Neuroplasticity",

@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { AFFIRMATIONS_SLUG, AFFIRMATIONS_TITLE, AFFIRMATIONS_DESCRIPTION } from "../src/components/AffirmationsGuide.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -10,6 +11,12 @@ const SITE_NAME = "Daily Power Up";
 const DEFAULT_IMAGE = BASE_URL + "/images/daily-power-up-social-preview.png";
 
 const pages = [
+  {
+    path: "blog/" + AFFIRMATIONS_SLUG,
+    title: AFFIRMATIONS_TITLE,
+    description: AFFIRMATIONS_DESCRIPTION,
+    type: "article"
+  },
   {
     path: "",
     title: "Daily Power Up - Positive Affirmations App for Kids",
