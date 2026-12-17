@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { BEDTIME_SLUG, bedtimePost, BedtimeArticleBody } from "../src/components/BedtimeArticle.js";
 import ParentGuide, { HOME_TITLE, HOME_DESCRIPTION } from "../src/components/landing/ParentGuide.js";
 
 const output = new URL("../dist/index.html", import.meta.url);
@@ -33,3 +34,19 @@ const fallback = renderToStaticMarkup(h("main", null,
 replaceOnce(/<div id="root"><\/div>/i, '<div id="root">' + fallback + '</div>');
 writeFileSync(output, page);
 console.log("Generated readable initial HTML for the Daily Power Up homepage.");
+
+const bedtimeURL = new URL("../dist/blog/" + BEDTIME_SLUG + ".html", import.meta.url);
+page = readFileSync(bedtimeURL, "utf8");
+const bedtimeFallback = renderToStaticMarkup(
+  h("main", { className: "bg-purple-50 px-5 py-10 text-gray-900" },
+    h("article", { className: "mx-auto max-w-3xl rounded-3xl bg-white p-6 md:p-10" },
+      h("a", { href: "/Blog", className: "text-blue-600 underline" }, "Back to blog"),
+      h("h1", { className: "mt-4 text-3xl font-bold md:text-4xl" }, bedtimePost.title),
+      h("p", { className: "my-4 text-lg text-gray-600" }, bedtimePost.subtitle),
+      h(BedtimeArticleBody)
+    )
+  )
+);
+replaceOnce(/<div id="root"><\/div>/i, '<div id="root">' + bedtimeFallback + '</div>');
+writeFileSync(bedtimeURL, page);
+console.log("Generated readable initial HTML for the existing bedtime guide.");
